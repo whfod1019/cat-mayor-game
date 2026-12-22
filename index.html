@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>고양이 이장님 키우기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="game-container">
+
+    <header class="game-header">
+      <h1>🐱 고양이 이장님 키우기</h1>
+      <p>귀여운 고양이 지율이를 키워보자!</p>
+    </header>
+
+<!-- 게임 공통 메시지 -->
+<div id="game-message" class="game-message">
+  🐾 지율이가 당신을 기다리고 있어!
+</div>
+
+<main class="game-main">
+
+      <section class="cat-room">
+        <div class="room-label">🏠 지율이의 방</div>
+
+        <div class="cat-character">
+  <img
+    id="cat-image"
+    src="assets/cats/cat-baby.png"
+    alt="아기 고양이 지율"
+  >
+</div>
+
+        <h2>지율</h2>
+        <p class="cat-description">안녕! 오늘은 뭐 하고 놀까?</p>
+
+        <div class="growth-label">
+          🌱 아기 고양이
+        </div>
+      </section>
+
+        <section class="status-panel">
+  <h2>📊 지율의 능력치</h2>
+
+  <div class="status-item">
+    <span>📚 지식</span>
+    <span id="knowledge-value">10 / 100</span>
+  </div>
+
+  <div class="status-item">
+    <span>💪 체력</span>
+    <span id="stamina-value">10 / 100</span>
+  </div>
+
+  <div class="status-item">
+    <span>💖 매력</span>
+    <span id="charm-value">10 / 100</span>
+  </div>
+
+  <div class="status-item">
+    <span>🎀 오타쿠력</span>
+    <span id="otaku-value">10 / 100</span>
+  </div>
+
+  <div class="status-item">
+    <span>🎮 게임</span>
+    <span id="game-value">10 / 100</span>
+  </div>
+
+  <div class="action-points" id="action-points">
+    ⚡ 행동 포인트: 100 / 100
+  </div>
+</section>
+
+    </main>
+ <!-- 활동 화면 -->
+<section class="activity-panel" id="activity-panel" hidden>
+  <h2>📖 지율이의 활동</h2>
+  <p>어떤 활동을 해볼까?</p>
+
+  <div class="activity-grid">
+    <button data-activity="reading">📚 독서</button>
+    <button data-activity="exercise">💪 운동</button>
+    <button data-activity="dance">💃 댄스</button>
+    <button data-activity="cosplay">🎀 코스프레</button>
+    <button data-activity="vtuber">🎤 버튜버 감상</button>
+    <button data-activity="gaming">🎮 게임</button>
+  </div>
+
+  <p id="activity-message">지율이와 함께 즐거운 시간을 보내자!</p>
+
+  <button id="close-activities" class="close-button">
+    돌아가기
+  </button>
+</section>
+
+<!-- 돌보기 화면 -->
+<section class="care-panel" id="care-panel" hidden>
+  <h2>🐾 지율이 돌보기</h2>
+  <p>지율이를 잘 돌봐주자!</p>
+
+  <div class="care-status">
+
+    <div class="care-item">
+      <span>🍎 포만감</span>
+      <div class="care-bar">
+        <div id="fullness-bar" class="care-fill fullness-fill"></div>
+      </div>
+      <span id="fullness-value">50 / 100</span>
+    </div>
+
+    <div class="care-item">
+      <span>💤 피로도</span>
+      <div class="care-bar">
+        <div id="fatigue-bar" class="care-fill fatigue-fill"></div>
+      </div>
+      <span id="fatigue-value">50 / 100</span>
+    </div>
+
+    <div class="care-item">
+      <span>💖 기분</span>
+      <div class="care-bar">
+        <div id="mood-bar" class="care-fill mood-fill"></div>
+      </div>
+      <span id="mood-value">50 / 100</span>
+    </div>
+
+  </div>
+
+  <div class="care-buttons">
+    <button id="feed-button">🍎 먹이기</button>
+    <button id="sleep-button">💤 재우기</button>
+    <button id="play-button">🧸 놀아주기</button>
+  </div>
+
+  <p id="care-message">지율이가 당신을 기다리고 있어!</p>
+
+  <button id="close-care" class="close-button">
+    돌아가기
+  </button>
+</section>
+
+
+    <nav class="game-menu">
+      <button id="open-activities">📖 활동하기</button>
+      <button id="open-care">🍎 돌보기</button>
+      <button>🌱 성장 정보</button>
+      <button>📕 도감</button>
+    </nav>
+
+    <footer>
+      <p>오늘도 지율이와 행복한 하루! 🐾</p>
+    </footer>
+
+  </div>
+
+
+<!-- ===================================
+     엔딩 전용 화면
+=================================== -->
+
+<section id="ending-screen" hidden>
+
+  <div class="ending-container">
+
+    <div class="ending-header">
+      🏆 지율이의 성장 기록
+    </div>
+
+    <img
+      id="ending-image"
+      src=""
+      alt="지율이의 최종 모습"
+    >
+
+    <h1 id="ending-title">
+      고양이 이장님
+    </h1>
+
+    <p id="ending-description">
+      지율이의 이야기가 완성되었어!
+    </p>
+
+    <div class="ending-stats">
+
+      <h2>📊 최종 능력치</h2>
+
+      <div class="ending-stat">
+        <span>📚 지식</span>
+        <strong id="ending-knowledge">0</strong>
+      </div>
+
+      <div class="ending-stat">
+        <span>💪 체력</span>
+        <strong id="ending-stamina">0</strong>
+      </div>
+
+      <div class="ending-stat">
+        <span>💃 매력</span>
+        <strong id="ending-charm">0</strong>
+      </div>
+
+      <div class="ending-stat">
+        <span>🎀 오타쿠력</span>
+        <strong id="ending-otaku">0</strong>
+      </div>
+
+      <div class="ending-stat">
+        <span>🎮 게임</span>
+        <strong id="ending-game">0</strong>
+      </div>
+
+    </div>
+
+    <button id="restart-button">
+      🔄 처음부터 다시 키우기
+    </button>
+
+  </div>
+
+</section>
+
+<!-- 성묘 성장 완료 화면 -->
+
+<section id="adult-screen" hidden>
+
+  <div class="ending-container">
+
+    <h1>🌟 축하해!</h1>
+
+    <img
+      src="assets/cats/cat-adult.png"
+      alt="성묘 지율이"
+      style="width:100%; max-width:320px;"
+    >
+
+    <h2>성묘가 되었어!</h2>
+
+    <p>어떤 고양이가 되었을까?</p>
+
+    <button id="show-ending-button">
+      🏆 엔딩 확인
+    </button>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
